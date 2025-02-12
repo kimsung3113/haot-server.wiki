@@ -18,8 +18,6 @@ Redis를 사용하여 포인트 내역 조회를 캐싱하는 과정에서 다�
 
 💡 `EventSearchRequest` 객체가 메모리에 생성되어 있지만 내부 필드 값이 모두 `null`이어도 조건은 `false`로 평가되는 것을 확인
     </aside>
-    
-    - 내부 필드들이 모두 `null`인지 검사하려면 `condition`에서 `#request` 내부 필드를 개별적으로 확인하거나 유틸리티 메서드를 사용 필요
 
 ## 🔆**해결 과정**
 
@@ -69,11 +67,11 @@ Redis를 사용하여 포인트 내역 조회를 캐싱하는 과정에서 다�
     - 직렬화 및 역직렬화 문제가 모두 해결
 
 ### 4. condition = "#request == null" 속성문제 해결
-  - 검색할때는 캐싱이 X 
-
+  - 검색할때는 캐싱 X 
   - 초반에 웹을 틀었을때 페이징 처리를 한 이벤트들이 최대 조회 → 페이징 처리만 캐싱
+  - 내부 필드들이 모두 `null`인지 검사하려면 `condition`에서 `#request` 내부 필드를 개별적으로 확인 or 유틸리티 메서드를 생성
 
- - **condition 속성에서 사용된 DTO 안의 isAllFieldsNull 메서드**
+ - **condition 속성에서 사용된 DTO 안의 isAllFieldsNull 메서드(유틸리티 메서드 생성)**
 
       ```java public boolean isAllFieldsNull() {
         return nameKeyword == null &&
@@ -101,6 +99,8 @@ Redis를 사용하여 포인트 내역 조회를 캐싱하는 과정에서 다�
         return eventMapper.toPageResponse(couponEventRepository.searchEventByRole(userRole, request, pageable));
     }
      ```
+- **결과**:
+    - Redis에 request안의 내부 필드들이 모두 null일때만 저장되는 것 확인
 
 - ### 🔆Custom Page 객체 - PageResponse Record
     
