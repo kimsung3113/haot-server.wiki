@@ -145,4 +145,5 @@ Redis를 사용하여 포인트 내역 조회를 캐싱하는 과정에서 다�
 ## 🔆해결
 
 - 599ms -> 9ms 약 65배 조회 성능 증가
-![redis 들어감](https://github.com/user-attachments/assets/9204adb6-6359-466f-8ce2-77a863a6d574)
+
+<image src="https://github.com/user-attachments/assets/9204adb6-6359-466f-8ce2-77a863a6d574" width="1100" height="900"></image>
