@@ -1,4 +1,4 @@
-## **문제 발생**
+## 🔆**문제 발생**
 
 Redis를 사용하여 포인트 내역 조회를 캐싱하는 과정에서 다음과 같은 문제가 발생:
 
@@ -21,7 +21,7 @@ Redis를 사용하여 포인트 내역 조회를 캐싱하는 과정에서 다�
     
     - 내부 필드들이 모두 `null`인지 검사하려면 `condition`에서 `#request` 내부 필드를 개별적으로 확인하거나 유틸리티 메서드를 사용 필요
 
-## **해결 과정**
+## 🔆**해결 과정**
 
 ### 1. `LocalDateTime` 배열 형식 직렬화 문제 해결
 
@@ -102,7 +102,7 @@ Redis를 사용하여 포인트 내역 조회를 캐싱하는 과정에서 다�
     }
      ```
 
-- ### Custom Page 객체 - PageResponse Record
+- ### 🔆Custom Page 객체 - PageResponse Record
     
     ```java
     @Schema(description = "Page Custom RESPONSE")
@@ -118,7 +118,7 @@ Redis를 사용하여 포인트 내역 조회를 캐싱하는 과정에서 다�
     }
     ```
     
-- ### Mapper + Mapstruct에서 Custom Page 객체 사용
+- ### 🔆Mapper + Mapstruct에서 Custom Page 객체 사용
     
     ```java
     @Mapper(componentModel = "spring")
@@ -136,13 +136,13 @@ Redis를 사용하여 포인트 내역 조회를 캐싱하는 과정에서 다�
     }
     ```
 
-### **`@Serial` 어노테이션**
+### 🔆**`@Serial` 어노테이션**
 
 - `@Serial`은 직렬화와 관련된 **특정 필드** 및 **메서드**에만 사용하도록 설계된 어노테이션!! -> Java 14에서 도입된 기능
 - **가독성 향상**: 코드 리뷰나 유지보수 시, 이 필드나 메서드가 직렬화에 사용된다는 것을 명시적으로 알릴 수 있다.
 - **검증 기능**: 컴파일러가 어노테이션의 사용이 적절한지 검사하여, 잘못된 사용을 방지.
 
-## 해결
+## 🔆해결
 
 - 599ms -> 9ms 약 65배 조회 성능 증가
 ![redis 들어감](https://github.com/user-attachments/assets/9204adb6-6359-466f-8ce2-77a863a6d574)
